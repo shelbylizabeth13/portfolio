@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shelby Muter — Product Design</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --border: #e7e5e4;
+    --text: #1c1917;
+    --text-muted: #57534e;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 96px 24px 80px;
+  }
+
+  header {
+    margin-bottom: 56px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 12px;
+  }
+
+  h1 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+  }
+
+  .role {
+    font-size: 19px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .role strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  section {
+    margin-bottom: 48px;
+  }
+
+  h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 16px;
+  }
+
+  .overview p {
+    font-size: 17px;
+    color: var(--text);
+    margin: 0 0 16px;
+  }
+
+  .overview p:last-child {
+    margin-bottom: 0;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+
+  .skill-card .label {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+
+  .skill-card .desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 56px 20px 60px; }
+    h1 { font-size: 34px; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">Portfolio</p>
+      <h1>Shelby Muter</h1>
+      <p class="role">Product Design Lead, <strong>Life Insurance</strong> — Progressive Insurance</p>
+    </header>
+
+    <section class="overview">
+      <h2>Overview</h2>
+      <p>
+        I'm the founding product designer for Progressive's Life Insurance team, brought on
+        to build the design practice from the ground up. What started as a team of one has
+        grown into a full design function that I now lead — setting design direction,
+        hiring, and mentoring the team of designers who carry that work forward today.
+      </p>
+      <p>
+        My focus has always been on translating a complex, highly regulated product into
+        something people can actually understand and trust — from the first wireframes of
+        the life insurance experience to the design systems and processes that let the team
+        scale.
+      </p>
+    </section>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <p class="label">0-to-1 Product Design</p>
+          <p class="desc">Building product experiences and design foundations from scratch.</p>
+        </div>
+        <div class="skill-card">
+          <p class="label">Team Leadership</p>
+          <p class="desc">Hiring, mentoring, and managing a team of product designers.</p>
+        </div>
+        <div class="skill-card">
+          <p class="label">Design Systems</p>
+          <p class="desc">Establishing patterns and standards that scale across a growing team.</p>
+        </div>
+        <div class="skill-card">
+          <p class="label">Complex, Regulated Products</p>
+          <p class="desc">Designing for insurance — clarity and trust inside heavy constraints.</p>
+        </div>
+        <div class="skill-card">
+          <p class="label">Cross-functional Partnership</p>
+          <p class="desc">Working closely with product, engineering, and compliance.</p>
+        </div>
+        <div class="skill-card">
+          <p class="label">Research &amp; Strategy</p>
+          <p class="desc">Grounding design decisions in user needs and business goals.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Contact: <a href="mailto:shelbymuter@gmail.com">shelbymuter@gmail.com</a></p>
+    </footer>
+  </div>
+</body>
+</html>
