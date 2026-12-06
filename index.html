@@ -83,7 +83,7 @@ button{font:inherit;color:inherit}
   <div class="hero-field">
     <span class="vline" style="left:64px"></span><span class="hline" style="top:71%"></span>
     <span class="cross" style="left:57px;top:calc(71% - 7px);color:var(--cream)"></span>
-    <img class="pic" src="img/hero.jpg" alt="Shelby in a blue beanie, waist-deep in the Rocky River, smiling and holding a big steelhead" style="width:min(400px,78%);aspect-ratio:3/4;object-position:50% 60%">
+    <img class="pic" src="img/hero-shale-cliff.jpg" alt="Shelby in a pink cap and sunglasses, kneeling in the river below a layered shale cliff, grinning and holding a big steelhead" style="width:min(400px,78%);aspect-ratio:3/4;object-position:50% 30%">
     <div class="cap mono">Fig. 01 — Rocky River, November</div>
   </div>
   <div class="hero-page">
@@ -115,6 +115,7 @@ button{font:inherit;color:inherit}
 .notes .shape{position:relative;width:clamp(120px,12vw,170px);aspect-ratio:1/.85}
 .notes .shape .stone{inset:0}
 .notes figcaption .o{color:var(--orange)}
+.notes .stone-pic{border-radius:58% 42% 38% 62%/52% 46% 54% 48%;rotate:5deg}
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 @media(max-width:900px){.idea{padding:72px 16px}.idea-inner{padding:0 8px}.idea-cols{grid-template-columns:minmax(0,1fr)}}
@@ -132,10 +133,10 @@ button{font:inherit;color:inherit}
     </div>
     <div class="notes-head"><h3>Places I've been <em>lucky</em> to fish.</h3><span class="tag">Field notes</span></div>
     <div class="notes">
-      <figure class="reveal"><div class="photo">Photo coming</div><figcaption class="mono">Andros Island — bonefish</figcaption></figure>
-      <figure class="reveal"><div class="shape"><span class="stone st-lines"></span></div><figcaption class="mono">Vermont — <span class="o">photo coming</span></figcaption></figure>
-      <figure class="reveal"><div class="photo" style="width:clamp(200px,22vw,300px)">Photo coming</div><figcaption class="mono">Montana — big sky</figcaption></figure>
-      <figure class="reveal"><img class="pic" src="img/note1.jpg" alt="Bare winter trees against a pale sky" style="width:clamp(150px,15vw,210px);aspect-ratio:1/.9"><figcaption class="mono"><span class="o">Home</span> — Cleveland</figcaption></figure>
+      <figure class="reveal"><img class="pic" src="img/note-andros-skiff.jpg" alt="A guide poling a flats skiff across pale turquoise water under a bright sun" style="width:clamp(150px,16vw,240px);aspect-ratio:1/.9"><figcaption class="mono">Andros Island — bonefish</figcaption></figure>
+      <figure class="reveal"><img class="pic stone-pic" src="img/note-vermont-brook-trout.jpg" alt="A brook trout in an open hand over wet fall leaves" style="width:clamp(120px,12vw,170px);aspect-ratio:1/.85;object-position:50% 45%"><figcaption class="mono">Vermont — brook trout</figcaption></figure>
+      <figure class="reveal"><img class="pic" src="img/note-montana-river.jpg" alt="Shelby and a friend in waders on a gravel bar beside a mountain river under a huge blue sky" style="width:clamp(200px,22vw,300px);aspect-ratio:1/.9;object-position:50% 62%"><figcaption class="mono">Montana — big sky</figcaption></figure>
+      <figure class="reveal"><img class="pic" src="img/note-cleveland-steelhead.jpg" alt="Shelby in a yellow cap and navy scarf grinning behind a chrome steelhead on an overcast day" style="width:clamp(150px,15vw,210px);aspect-ratio:1/.9;object-position:50% 40%"><figcaption class="mono"><span class="o">Home</span> — Cleveland</figcaption></figure>
     </div>
   </div>
 </section>
@@ -172,7 +173,7 @@ button{font:inherit;color:inherit}
 .hs.green{background:var(--green);color:var(--cream);border-top:0}
 .hs.green .vline{background:var(--hairG)}
 .tip{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding:0 32px;max-width:1312px;align-items:start}
-.tip-head{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--hair);margin-bottom:clamp(8px,2vw,24px)}
+.tip-head{order:-2;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--hair);margin-bottom:clamp(8px,2vw,24px)}
 .hs.green .tip-head{border-bottom-color:var(--hairG)}
 .tipno{display:flex;gap:12px;align-items:center;margin-bottom:24px}
 .tipno .o{color:var(--orange)}
@@ -284,7 +285,7 @@ footer a{text-decoration:none}
 <section class="closing" id="closing">
   <div class="field">
     <span class="vline" style="left:64px;background:var(--hairG)"></span>
-    <img class="pic" src="img/closing.jpg" alt="Shelby in a ball cap and sunglasses, kneeling in a clear, shallow river holding a steelhead" style="width:min(360px,78%);aspect-ratio:9/11;object-position:50% 100%">
+    <img class="pic" src="img/closing-trucker-cap.jpg" alt="Shelby in a black trucker cap kneeling in the river, holding up a big silver steelhead with her net in the water" style="width:min(360px,78%);aspect-ratio:9/11;object-position:50% 40%">
     <div class="cap mono">Fig. 04 — See you out there</div>
   </div>
   <div class="page">
@@ -301,7 +302,7 @@ footer a{text-decoration:none}
   const tips = [
     {id:"scope", title:"Scope it out <em>early.</em>", plain:"Scope it out early.", desc:"Learn the holes and rocks before it's really \"time.\"",
      body:[`<span class="shout">I like to go scope out the river and even get in the water before it's really "time."</span> It takes real time to learn where all the holes and rocks are, and it pays off later in the season when the fish are out there and ready.`],
-     viz:{type:"img", src:"img/note5.jpg", alt:"Tall bare trees over the riverbank, with Shelby's blue beanie peeking in at the bottom", cap:"Fig. 02 — Scouting before the season"}},
+     viz:{type:"img", src:"img/tip-scouting-bare-trees.jpg", alt:"Shelby wading a shallow river under tall bare trees, rod bent", cap:"Fig. 02 — Scouting before the season"}},
     {id:"organized", title:"Get <em>organized.</em>", plain:"Get organized.", desc:"Leaders, tippet, flies. I don't tie my own. Sorry not sorry.",
      body:[`<span class="shout">Get yourself organized before the season really kicks off.</span> Stop by the fly shops, get your leaders, tippet, flies, etc.`,
            `I don't tie my own flies. I sit in an office all day. I don't want to spend more time at a desk. Sorry not sorry. Buy your flies from local fly shops. Backpacker's Shop and Chagrin River Outfitters are the ones I go to the most.`],
@@ -321,7 +322,7 @@ footer a{text-decoration:none}
     {id:"sounds", title:"Enjoy the <em>urban sounds.</em>", plain:"Enjoy the urban sounds.", desc:"Highway hum, a train horn, a wild fish anyway.",
      body:[`<span class="shout">A wild fish does not need a wild place.</span> These steelhead hatched at Castalia, swam out into Lake Erie, grew fat on shiners and gobies, and came back up the Rocky and the Chagrin on their own. Ohio stocks about 80,000 into each river every year. Every one that returns made a journey I never will.`,
            `<span class="shout">The city is part of the river.</span> Highway hum, a train horn, a dog walker on the bank asking if I've caught anything. I used to wait for those sounds to stop. Now I count them as the soundtrack.`],
-     viz:{type:"photo", label:"Photo coming · the river under the overpass"}},
+     viz:{type:"img", src:"img/tip-overpass.jpg", alt:"Selfie of Shelby with her fly rod on a rainy river, a shale cliff and an arched highway bridge behind her", cap:"Fig. 06 — The river under the overpass", ratio:"4/3"}},
     {id:"cold", title:"Cold is the season, <em>not the obstacle.</em>", plain:"Cold is the season, not the obstacle.", desc:"Learn to love it or don't fish in Cleveland.", green:true,
      body:[`Steelhead run from fall through spring, which means ice in the guides, numb fingers, and shelf ice on the banks. Anybody can fish in July. Showing up in January is how you earn the chrome.`,
            `This always surprises folks who haven't fished in Cleveland and are just learning. You gotta be tough. <span class="shout">Learn to love it or don't fish in Cleveland.</span>`],
@@ -329,7 +330,7 @@ footer a{text-decoration:none}
     {id:"crowds", title:"Don't be intimidated <em>by the crowds.</em>", plain:"Don't be intimidated by the crowds.", desc:"Give people room. Share the run. Help each other out.",
      body:[`On a weekend at the popular riffles on the Chagrin and holes on the Rocky, I am never alone.`,
            `<span class="shout">Give people room, share the run, and help each other out.</span>`],
-     viz:{type:"photo", label:"Photo coming · a busy weekend riffle"}},
+     viz:{type:"img", src:"img/tip-friend-photo.jpg", alt:"A friend kneels in the river to take a photo of Shelby holding up a steelhead", cap:"Fig. 08 — Help each other out", ratio:"4/3"}},
     {id:"hair", title:"Make sure you <em>like your hair.</em>", plain:"Make sure you like your hair.", desc:"Braids, pony or space buns. And bring a friend.",
      body:[`Deciding how to do your hair for the day is a big decision: braids, a pony, space buns. It really sets the vibe, and it makes it clear you're not one of the guys.`,
            `Some mornings I'm the only woman on the river, and it's mostly guys out there. <span class="shout">If you can, bring a friend.</span> It's more fun, and you'll have someone to debate hairstyles with.`],
@@ -342,7 +343,7 @@ footer a{text-decoration:none}
 
   const viz = {
     photo: v => `<div class="photo">${v.label}</div>`,
-    img: v => `<figure style="margin:0"><img class="pic" src="${v.src}" alt="${v.alt}" style="width:100%;aspect-ratio:4/5"><figcaption class="mono" style="margin-top:12px">${v.cap}</figcaption></figure>`,
+    img: v => `<figure style="margin:0"><img class="pic" src="${v.src}" alt="${v.alt}" style="width:100%;aspect-ratio:${v.ratio||'4/5'}"><figcaption class="mono" style="margin-top:12px">${v.cap}</figcaption></figure>`,
     checklist: () => `<div class="widget"><span class="mono">Before opening day</span><h3>What's in <em>your bag?</em></h3><p class="whint mono">Tap what you've got</p>
       <div class="chips" id="gear">${["Leaders","Tippet","Flies","License","Waders","Snacks"].map(g=>`<button class="chip" aria-pressed="false">${g}</button>`).join("")}</div>
       <div class="result" id="gearResult"></div>
@@ -439,7 +440,7 @@ footer a{text-decoration:none}
       </div>
     </section>`).join("");
 
-  document.getElementById("rows").innerHTML = tips.map((t,i)=>`<a class="row" href="#${t.id}"><span class="n">${pad(i+1)}</span><span class="t">${t.plain}</span><span class="d">${t.desc}</span><span class="ar">→</span>${i===2?'<span class="film" aria-hidden="true"><div><span>SS No. OH-03-11</span><img class="pic" src="img/note3.jpg" alt="" style="width:220px;height:160px;border-radius:5px;filter:grayscale(1) contrast(1.2)"></div></span>':''}</a>`).join("");
+  document.getElementById("rows").innerHTML = tips.map((t,i)=>`<a class="row" href="#${t.id}"><span class="n">${pad(i+1)}</span><span class="t">${t.plain}</span><span class="d">${t.desc}</span><span class="ar">→</span>${i===2?'<span class="film" aria-hidden="true"><div><span>SS No. OH-03-11</span><img class="pic" src="img/film-net-rod-reel.jpg" alt="" style="width:220px;height:160px;border-radius:5px;object-position:50% 42%;filter:grayscale(1) contrast(1.2)"></div></span>':''}</a>`).join("");
 
   // widgets
   const toggleChips = (wrap, cb, single) => wrap.addEventListener("click", e => {
