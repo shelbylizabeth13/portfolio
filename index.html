@@ -234,6 +234,11 @@ button{font:inherit;color:inherit}
 input[type=range]{width:100%;accent-color:var(--orange);height:44px}
 .clock{font:400 clamp(72px,8vw,120px)/1 var(--serif);letter-spacing:-.03em}
 .vizsvg{width:100%;height:auto;display:block}
+.water{position:relative;width:100%;aspect-ratio:1376/768}
+.water canvas,.water .still{position:absolute;inset:0;width:100%;height:100%;display:block}
+.water .still{display:none}
+.water .still img{position:absolute;inset:0;width:100%;height:100%}
+.water .still img+img{mix-blend-mode:multiply}
 </style>
 <main id="tips"></main>
 
@@ -394,7 +399,7 @@ footer a{text-decoration:none}
   const tips = [
     {id:"scope", title:"Scope it out <em>early.</em>", plain:"Scope it out early.", desc:"Learn the holes and rocks before it's really \"time.\"",
      body:[`<span class="shout">I like to go scope out the river and even get in the water before it's really "time."</span> It takes real time to learn where all the holes and rocks are, and it pays off later in the season when the fish are out there and ready.`],
-     viz:{type:"img", src:"img/tip-scouting-bare-trees.jpg", alt:"Shelby wading a shallow river under tall bare trees, rod bent", cap:"Fig. 02 — Scouting before the season"}},
+     viz:{type:"water", cap:"Fig. 02 — Holes and rocks, gyotaku print"}},
     {id:"organized", title:"Get <em>organized.</em>", plain:"Get organized.", desc:"Leaders, tippet, flies. I don't tie my own. Sorry not sorry.",
      body:[`<span class="shout">Get yourself organized before the season really kicks off.</span> Stop by the fly shops, get your leaders, tippet, flies, etc.`,
            `I don't tie my own flies. I sit in an office all day. I don't want to spend more time at a desk. Sorry not sorry. Buy your flies from local fly shops. Backpacker's Shop and Chagrin River Outfitters are the ones I go to the most.`],
@@ -435,6 +440,7 @@ footer a{text-decoration:none}
 
   const viz = {
     photo: v => `<div class="photo">${v.label}</div>`,
+    water: v => `<figure style="margin:0"><div class="water" id="water01"><canvas role="img" aria-label="Gyotaku print of river rocks with brush strokes of current flowing between them"></canvas><div class="still"><img alt=""><img alt="Gyotaku print of river rocks with brush strokes of current flowing between them"></div></div><figcaption class="mono" style="margin-top:12px">${v.cap}</figcaption></figure>`,
     img: v => `<figure style="margin:0"><img class="pic" src="${v.src}" alt="${v.alt}" style="width:100%;aspect-ratio:${v.ratio||'4/5'}"><figcaption class="mono" style="margin-top:12px">${v.cap}</figcaption></figure>`,
     checklist: () => `<div class="widget"><span class="mono">Before opening day</span><h3>What's in <em>your bag?</em></h3><p class="whint mono">Tap what you've got</p>
       <div class="chips" id="gear">${["Leaders","Tippet","Flies","License","Waders","Snacks"].map(g=>`<button class="chip" aria-pressed="false">${g}</button>`).join("")}</div>
@@ -772,6 +778,88 @@ void main(){
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+}
+}
+</script>
+
+<!-- v2: Tip 01 moving water -->
+<script>
+{
+const W=1376,H=768;
+const box=document.getElementById('water01');if(box){
+const cv=box.querySelector('canvas');
+const PAPER='img/tip01-water/paper.webp',INK='img/tip01-water/ink.webp',PARTS='img/tip01-water/parts.png',PARTS2='img/tip01-water/parts2.png';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function load(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
+function fallback(){const s=box.querySelector('.still');s.style.display='block';cv.style.display='none';const [a,b]=s.querySelectorAll('img');a.src=PAPER;b.src=INK;}
+const gl=cv.getContext('webgl',{antialias:false,alpha:false});
+if(!gl)fallback();
+else Promise.all([PAPER,INK,PARTS,PARTS2].map(load)).then(start).catch(fallback);
+
+function start(imgs){
+  const vs=`attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}`;
+  const fs=`precision highp float;varying vec2 vUv;
+uniform sampler2D uPaper,uInk,uParts,uParts2;uniform vec2 R;uniform float uT,uMotion;uniform vec3 uBg;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){
+  vec2 p=vec2(vUv.x,1.-vUv.y)*R;
+  vec4 P=texture2D(uParts,p/R);
+  vec2 f=normalize(P.rg*2.-1.+1e-4);vec2 n=vec2(-f.y,f.x);
+  float damp=P.b, t=uT;
+  float s=dot(p,f), u=dot(p,n);
+  // ripples travelling downstream, plus slow organic wander
+  float wav=sin(s*.03-t*1.3+u*.02)*3.2+sin(s*.066-t*2.1+u*.05)*1.1;
+  float wan=(noise(p*.006+vec2(-t*.16,t*.05))-.5)*6.;
+  float alongD=sin(s*.02-t*.9)*2.2;
+  vec2 q=p-(n*(wav+wan)+f*alongD)*damp*uMotion;
+  vec2 uv=q/R;
+  float dark=0.;
+  if(uv.x>0.&&uv.x<1.&&uv.y>0.&&uv.y<1.)dark=1.-texture2D(uInk,uv).r;
+  // glints of current sliding downstream along the strokes
+  float pulse=smoothstep(-.35,1.,sin(s*.013-t*1.0+u*.006+noise(p*.004)*2.));
+  dark*=mix(1.,.5+.85*pulse,uMotion);
+  vec4 Q=texture2D(uParts2,p/R);
+  dark*=1.-Q.b;
+  vec3 col=texture2D(uPaper,p/R).rgb*(1.-clamp(dark,0.,1.));
+  float sh=texture2D(uParts2,(p-vec2(0.,7.))/R).g;
+  vec3 bg=uBg*(1.-sh*.13*(1.-P.a));
+  gl_FragColor=vec4(mix(bg,col,P.a),1.);
+}`;
+  function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;}
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){fallback();return;}
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  ['uPaper','uInk','uParts','uParts2'].forEach((name,unit)=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,imgs[unit]);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.uniform1i(gl.getUniformLocation(pr,name),unit);});
+  const U={};['R','uT','uMotion','uBg'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  gl.uniform2f(U.R,W,H);
+  let c=[255,255,255];for(let el=box;el;el=el.parentElement){const m=(getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(m.length>=3&&(m.length<4||m[3]>0)){c=m;break;}}
+  gl.uniform3f(U.uBg,c[0]/255,c[1]/255,c[2]/255);
+
+  function size(){const w=Math.min(Math.round(cv.clientWidth*Math.min(devicePixelRatio||1,2)),2752),h=Math.round(w*H/W);
+    if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}}
+  const ro=new ResizeObserver(size);ro.observe(cv);size();
+
+  let t=0,prev=performance.now(),running=true,visible=true;
+  const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;kick();});io.observe(box);
+  document.addEventListener('visibilitychange',kick);
+  function kick(){const go=visible&&!document.hidden;if(go&&!running){running=true;prev=performance.now();requestAnimationFrame(frame);}if(!go)running=false;}
+  function frame(now){
+    if(!running)return;
+    const dt=Math.min((now-prev)/1000,.05);prev=now;t+=dt*(reduce?.4:1);
+    gl.uniform1f(U.uT,t);gl.uniform1f(U.uMotion,reduce?.4:1);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 }
 }
 </script>
