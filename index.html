@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steel Season</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: funny, honest, a weekend angler talking to a friend (from Paper artboard 12B Stone Grid, Color stones)
+   IDEA: a field notebook laid on a drafting grid; river stones mark the stops
+   PICTURE: split green and white hero with a photo, halftone river stones, hairline grid with crosshairs
+   COLOUR and TYPE: field green #33473A, white, ink #1E2326, cream #F5F5F2, sage #8A958B, orange #FF5B1F; Instrument Serif, IBM Plex Mono, Inter
+   LAYOUT: hero, the idea + trips, contents rows, ten tips, FAQ with river map, closing split, footer */
+:root{color-scheme:light;--green:#33473A;--white:#FFFFFF;--ink:#1E2326;--cream:#F5F5F2;--sage:#8A958B;--orange:#FF5B1F;--pale:#F2F5F1;--hair:rgba(30,35,38,.14);--hairG:rgba(245,245,242,.22);--serif:"Instrument Serif",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.025em;text-wrap:balance}
+em{font-style:italic}
+p{margin:0 0 1em}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.tag{display:inline-flex;border:1px solid currentColor;padding:5px 9px;font:400 11px/14px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.mono{font:400 11px/14px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.photo{position:relative;background:linear-gradient(160deg,#6E7B72,#3C4A40);display:flex;align-items:flex-end;padding:14px;color:var(--cream);font:400 11px/15px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.photo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(245,245,242,.18) 1px,transparent 1.5px) 0 0/7px 7px;pointer-events:none}
+.stone{position:absolute;overflow:hidden}
+.pic{display:block;object-fit:cover;background:#3C4A40}
+.st-green{background:radial-gradient(circle,rgba(245,245,242,.45) 1.3px,transparent 1.8px) 0 0/9px 9px,var(--green);border-radius:58% 42% 38% 62%/52% 46% 54% 48%}
+.st-chrome{background:radial-gradient(circle,rgba(30,35,38,.55) 1.6px,transparent 2.1px) 0 0/15px 12px,linear-gradient(#E4E7EA 0%,#C9CDD1 38%,#E9A0AC 50%,#C9CDD1 62%,#A9B0B6 100%);border-radius:38% 62% 54% 46%/60% 44% 56% 40%}
+.st-orange{background:var(--orange);border-radius:46% 54% 62% 38%/34% 40% 60% 66%}
+.st-lines{background:repeating-linear-gradient(-55deg,var(--ink) 0 1.5px,transparent 1.5px 9px);border-radius:50%}
+.cross{position:absolute;width:15px;height:15px;pointer-events:none}
+.cross::before,.cross::after{content:"";position:absolute;background:currentColor}
+.cross::before{left:7px;top:0;width:1.5px;height:15px}.cross::after{top:7px;left:0;height:1.5px;width:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:max(100svh,720px)}
+.hero-field{position:relative;background:var(--green);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:96px 40px 72px}
+.hero-field .photo{width:min(400px,78%);aspect-ratio:3/4}
+.hero-field .cap{align-self:center;width:min(400px,78%);margin-top:16px;color:var(--cream)}
+.hero-page{position:relative;padding:120px clamp(24px,6.6vw,96px) 72px;display:flex;flex-direction:column}
+.vline{position:absolute;top:0;bottom:0;width:1px;background:var(--hair)}
+.hline{position:absolute;left:0;right:0;height:1px;background:var(--hair)}
+.hero-field .vline,.hero-field .hline{background:var(--hairG)}
+.topbar{position:absolute;top:0;left:0;right:0;height:72px;display:flex;align-items:center;z-index:5}
+.topbar .l{width:50%;padding-left:24px;color:var(--cream)}
+.topbar .r{width:50%;display:flex;justify-content:space-between;align-items:center;padding:0 24px 0 clamp(24px,6.6vw,96px)}
+.topnav{display:flex;gap:24px;flex-wrap:wrap}
+.topnav a{text-decoration:none;color:var(--sage);display:flex;gap:6px;align-items:baseline}
+.topnav a b{font-weight:400;color:var(--orange)}
+.topnav a:first-child{color:var(--ink)}
+.readbtn{display:flex;gap:10px;align-items:center;background:var(--ink);color:var(--cream);padding:8px 12px;text-decoration:none}
+.readbtn i{width:1px;height:12px;background:rgba(245,245,242,.4)}
+.hero h1{font-size:clamp(64px,7.2vw,112px);line-height:.94;margin-top:clamp(40px,10vh,100px);position:relative;z-index:3}
+.hero .sub{font:400 clamp(20px,1.8vw,26px)/1.25 var(--serif);max-width:20ch;margin-top:18px;position:relative;z-index:3}
+.hero-low{margin-top:auto;display:flex;gap:20px;align-items:flex-start;position:relative;z-index:3;padding-top:40px}
+.hero-low p{font-size:15px;line-height:22px;max-width:270px;margin:0}
+.hero .stone-hint{position:absolute;right:clamp(24px,6vw,90px);top:62%;z-index:3}
+@media(max-width:820px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero-page{order:-1;padding-top:100px}
+  .topbar .l{display:none}.topbar .r{width:100%;padding-left:24px}
+  .topnav{display:none}
+  .hero .stone-hint{display:none}
+}
+</style>
+<header class="hero" id="top">
+  <div class="topbar">
+    <div class="l"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 14 C6 6 14 4 20 8 C15 10 12 14 11 20 C8 18 4 17 2 14 Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+    <div class="r">
+      <nav class="topnav mono" aria-label="Sections"><a href="#idea"><b>01</b>The idea</a><a href="#contents"><b>02</b>Tips</a><a href="#faq"><b>03</b>FAQ</a><a href="#closing"><b>04</b>The end</a></nav>
+      <a class="readbtn mono" href="#idea">Read<i></i>→</a>
+    </div>
+  </div>
+  <div class="hero-field">
+    <span class="vline" style="left:64px"></span><span class="hline" style="top:71%"></span>
+    <span class="cross" style="left:57px;top:calc(71% - 7px);color:var(--cream)"></span>
+    <img class="pic" src="img/hero.jpg" alt="Shelby in a blue beanie, waist-deep in the Rocky River, smiling and holding a big steelhead" style="width:min(400px,78%);aspect-ratio:3/4;object-position:50% 60%">
+    <div class="cap mono">Fig. 01 — Rocky River, November</div>
+  </div>
+  <div class="hero-page">
+    <span class="vline" style="left:clamp(24px,6.6vw,96px)"></span><span class="vline" style="right:64px"></span><span class="hline" style="top:71%"></span>
+    <span class="cross" style="left:calc(clamp(24px,6.6vw,96px) - 7px);top:calc(71% - 7px)"></span>
+    <span class="cross" style="right:57px;top:calc(71% - 7px)"></span>
+    <span class="stone st-green" style="width:180px;height:154px;right:56px;top:104px;rotate:-8deg" aria-hidden="true"></span>
+    <span class="stone st-chrome" id="heroChrome" style="width:300px;height:156px;right:70px;top:48%;rotate:-3deg" aria-hidden="true"></span>
+    <span class="stone st-orange" style="width:112px;height:166px;right:56px;bottom:40px;rotate:6deg" aria-hidden="true"></span>
+    <h1>Steel<br><em>Season.</em></h1>
+    <p class="sub">Shelby's Unofficial (And Mostly Bad) Guide to Steelhead Fishing in Cleveland</p>
+    <div class="hero-low"><span class="tag">An unofficial guide</span><p>Ten tips from a weekend angler with a 9-to-5, a city river and cold hands.</p></div>
+  </div>
+</header>
+
+<style>
+.idea{position:relative;border-top:1px solid var(--hair);padding:96px 64px 96px}
+.idea .vline{background:var(--hair)}
+.idea-inner{position:relative;z-index:3;padding:0 32px;max-width:1312px}
+.idea h2{font-size:clamp(34px,3.5vw,52px);line-height:1.08;letter-spacing:-.02em;max-width:24ch;margin:22px 0 56px}
+.idea-cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,48px)}
+.idea-cols p{font-size:15px;line-height:24px}
+.idea-cols .big{font-family:var(--serif);font-size:24px;line-height:1.25}
+.notes-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:80px 0 32px;flex-wrap:wrap}
+.notes-head h3{font-size:clamp(30px,2.8vw,40px);letter-spacing:-.02em}
+.notes{display:flex;gap:clamp(16px,3vw,48px);align-items:flex-end;flex-wrap:wrap}
+.notes figure{margin:0;display:flex;flex-direction:column;gap:12px}
+.notes .photo{width:clamp(150px,16vw,240px);aspect-ratio:1/.9}
+.notes .shape{position:relative;width:clamp(120px,12vw,170px);aspect-ratio:1/.85}
+.notes .shape .stone{inset:0}
+.notes figcaption .o{color:var(--orange)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.idea{padding:72px 16px}.idea-inner{padding:0 8px}.idea-cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="idea" id="idea">
+  <span class="vline" style="left:64px"></span><span class="vline" style="right:64px"></span>
+  <div class="idea-inner">
+    <span class="tag">The idea</span>
+    <h2>I am not a seasoned fly fisherman. I'm a 9-to-5 office worker and <em>weekend warrior.</em></h2>
+    <div class="idea-cols">
+      <p class="big">A few seasons into this sport, standing knee-deep in a Cleveland river in November, listening to traffic overhead and trying not to get my fly stuck on a rock.</p>
+      <div><p>I don't know a lot about fishing, but I do know how to have fun, get outside and spend time with my family and friends. And I've been lucky enough to fish some incredible places: Andros Island, Vermont, Montana.</p></div>
+      <div><p>You know the fishing you see in magazines, on Instagram and on podcasts? A mountain stream, a cabin, nobody for miles. I've fished places like that, and they're amazing. But my home water is a little different. It runs past parking lots, water treatment plants and under highway overpasses. And on a good day, the fish in it are just as wild as the ones out West or down in the tropics.</p>
+      <p><b style="font-weight:600">That's not a consolation prize. Honestly, it's the whole point.</b> So here's my two cents on what makes a great steelhead season.</p></div>
+    </div>
+    <div class="notes-head"><h3>Places I've been <em>lucky</em> to fish.</h3><span class="tag">Field notes</span></div>
+    <div class="notes">
+      <figure class="reveal"><div class="photo">Photo coming</div><figcaption class="mono">Andros Island — bonefish</figcaption></figure>
+      <figure class="reveal"><div class="shape"><span class="stone st-lines"></span></div><figcaption class="mono">Vermont — <span class="o">photo coming</span></figcaption></figure>
+      <figure class="reveal"><div class="photo" style="width:clamp(200px,22vw,300px)">Photo coming</div><figcaption class="mono">Montana — big sky</figcaption></figure>
+      <figure class="reveal"><img class="pic" src="img/note1.jpg" alt="Bare winter trees against a pale sky" style="width:clamp(150px,15vw,210px);aspect-ratio:1/.9"><figcaption class="mono"><span class="o">Home</span> — Cleveland</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+.contents{position:relative;padding:0 64px 120px}
+.contents-inner{position:relative;z-index:3}
+.c-head{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;border-top:1px solid var(--hair)}
+.row{display:grid;grid-template-columns:90px minmax(0,1.3fr) minmax(0,1fr) 40px;align-items:center;gap:16px;min-height:120px;padding:20px 32px;border-top:1px solid var(--hair);text-decoration:none;position:relative;transition:background .2s}
+.row:last-child{border-bottom:1px solid var(--hair)}
+.row .n{font:400 12px/16px var(--mono);letter-spacing:.12em;color:var(--sage)}
+.row .t{font:400 clamp(30px,3.3vw,48px)/1.05 var(--serif);letter-spacing:-.02em}
+.row .d{font-size:15px;line-height:23px}
+.row .ar{font:400 14px var(--mono);text-align:right}
+.row:hover,.row:focus-visible{background:var(--pale);border-top-color:var(--ink)}
+.row:hover .n,.row:hover .ar{color:var(--orange)}
+.row:hover .t{font-style:italic}
+.film{position:absolute;left:46%;top:-48px;background:#fff;padding:8px;rotate:-3deg;box-shadow:0 1px 2px rgba(30,35,38,.12),0 16px 34px rgba(30,35,38,.2);opacity:0;pointer-events:none;transition:opacity .2s;z-index:6}
+.film div{background:#0E0E0E;border-radius:3px;padding:6px 9px 10px}
+.film span{display:block;text-align:right;padding-right:20px;color:#F2F2F2;font:400 11px/12px var(--mono);letter-spacing:.08em;margin-bottom:6px}
+.film .photo{width:220px;height:160px;border-radius:5px;filter:grayscale(1) contrast(1.2)}
+.row:hover .film{opacity:1}
+@media(max-width:900px){.contents{padding:0 16px 80px}.row{grid-template-columns:44px minmax(0,1fr) 24px}.row .d{display:none}.film{display:none}.c-head{padding:24px 8px}.row{padding:18px 8px}}
+</style>
+<section class="contents" id="contents">
+  <div class="contents-inner">
+    <div class="c-head"><span class="tag">Contents</span><span class="mono">Ten tips · mostly bad advice</span></div>
+    <nav id="rows" aria-label="Tips"></nav>
+  </div>
+</section>
+
+<style>
+.hs{position:relative;border-top:1px solid var(--hair);padding:clamp(72px,9vw,120px) 64px}
+.hs.green{background:var(--green);color:var(--cream);border-top:0}
+.hs.green .vline{background:var(--hairG)}
+.tip{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding:0 32px;max-width:1312px;align-items:start}
+.tip-head{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:end;padding-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--hair);margin-bottom:clamp(8px,2vw,24px)}
+.hs.green .tip-head{border-bottom-color:var(--hairG)}
+.tipno{display:flex;gap:12px;align-items:center;margin-bottom:24px}
+.tipno .o{color:var(--orange)}
+.hs.green .tipno .o{color:#FFB08F}
+.tip h2{font-size:clamp(44px,5.4vw,84px);line-height:.98}
+.tip-desc{font:400 clamp(20px,1.8vw,26px)/1.25 var(--serif);max-width:26ch;color:var(--sage);justify-self:start}
+.hs.green .tip-desc{color:rgba(245,245,242,.75)}
+.tip-text p{font-size:clamp(17px,1.4vw,19px);line-height:1.6;max-width:46ch}
+.tip-text .shout{font-family:var(--serif);font-size:1.45em;line-height:1.2;display:block;margin-bottom:.4em;letter-spacing:-.01em}
+.tip-viz .photo{width:100%;aspect-ratio:4/3}
+.hs:nth-of-type(even):not(.green) .tip-viz{order:-1}
+@media(max-width:900px){.hs{padding:64px 16px}.tip{grid-template-columns:minmax(0,1fr);padding:0 8px}.tip-head{grid-template-columns:minmax(0,1fr);gap:16px}.hs:nth-of-type(even):not(.green) .tip-viz{order:0}}
+/* widgets */
+.widget{border-top:1px solid currentColor;padding-top:20px}
+.widget h3{font-size:clamp(28px,2.6vw,38px);margin:14px 0 6px}
+.whint{color:var(--sage)}
+.hs.green .whint{color:rgba(245,245,242,.7)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{min-height:44px;padding:10px 14px;border:1px solid currentColor;background:transparent;font:400 12px/16px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.hs.green .chip[aria-pressed=true]{background:var(--cream);color:var(--green);border-color:var(--cream)}
+.bigbtn{display:inline-flex;gap:10px;align-items:center;min-height:44px;padding:10px 16px;background:var(--orange);color:#fff;border:0;font:400 12px/16px var(--mono);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.result{font:400 clamp(24px,2.2vw,32px)/1.15 var(--serif);min-height:2.4em;margin-top:16px}
+.result em{color:var(--orange)}
+.hs.green .result em{color:#FFB08F}
+.rows2{list-style:none;margin:0;padding:0}
+.rows2 li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.rows2 li b{font:400 24px/1.1 var(--serif)}
+.rows2 li span{font:400 11px/14px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sage);text-align:right}
+.readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hairG);margin-top:8px}
+.readouts div{padding:20px 16px 8px 0;display:flex;flex-direction:column;gap:18px}
+.readouts div+div{border-left:1px solid var(--hairG);padding-left:16px}
+.readouts .v{font:400 clamp(40px,4.4vw,64px)/.95 var(--serif);letter-spacing:-.03em}
+.readouts .lab{color:rgba(245,245,242,.75)}
+input[type=range]{width:100%;accent-color:var(--orange);height:44px}
+.clock{font:400 clamp(72px,8vw,120px)/1 var(--serif);letter-spacing:-.03em}
+.vizsvg{width:100%;height:auto;display:block}
+</style>
+<main id="tips"></main>
+
+<style>
+.faq{position:relative;border-top:1px solid var(--hair);padding:96px 64px 120px}
+.faq-inner{position:relative;z-index:3;padding:0 32px}
+.faq h2{font-size:clamp(44px,5vw,72px);line-height:1;margin:22px 0 48px}
+.qa{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.3fr);gap:16px;border-top:1px solid var(--hair);padding:32px 0}
+.qa:last-child{border-bottom:1px solid var(--hair)}
+.qa .n{font:400 12px/16px var(--mono);letter-spacing:.12em;color:var(--sage);padding-top:12px}
+.qa h3{font-size:clamp(28px,2.8vw,40px);line-height:1.05}
+.qa .a strong{display:block;font:italic 400 clamp(28px,2.8vw,40px)/1.05 var(--serif);margin-bottom:16px}
+.dad{width:100%;aspect-ratio:16/10}
+.maptabs{display:flex;gap:8px;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+.river{cursor:pointer}
+.river path.water{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;transition:stroke .2s,stroke-width .2s}
+.river.on path.water,.river:hover path.water{stroke:var(--orange);stroke-width:6}
+.river text{font:400 11px var(--mono);letter-spacing:.12em;fill:var(--ink)}
+.river path.hit{fill:none;stroke:transparent;stroke-width:34}
+.mapnote{border-top:1px solid var(--ink);padding-top:16px}
+.mapnote h4{margin:0 0 8px;font:400 32px/1 var(--serif)}
+.mapnote p{font-size:15px;line-height:23px}
+.mapnote .todo{color:var(--sage)}
+.chip.dark[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+@media(max-width:900px){.faq{padding:72px 16px}.faq-inner{padding:0 8px}.qa{grid-template-columns:minmax(0,1fr)}.qa .n{padding:0}.map{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="faq" id="faq">
+  <span class="vline" style="left:64px"></span><span class="vline" style="right:64px"></span>
+  <div class="faq-inner">
+    <span class="tag">Frequently asked</span>
+    <h2>Questions I get <em>a lot.</em></h2>
+    <div class="qa"><span class="n">Q.01</span><h3>Do you eat them?</h3><div class="a"><strong>No.</strong></div></div>
+    <div class="qa"><span class="n">Q.02</span><h3>Did you learn this from your dad?</h3><div class="a"><strong>No. But I have his rods.</strong><div class="photo dad">Photo coming · Shelby and her dad, bonefish on Andros</div></div></div>
+    <div class="qa"><span class="n">Q.03</span><h3>Where do you fish?</h3><div class="a"><strong>Rocky, Chagrin, Grand.</strong>
+      <div class="maptabs" role="group" aria-label="Pick a river">
+        <button class="chip dark" data-river="rocky" aria-pressed="true">Rocky</button>
+        <button class="chip dark" data-river="chagrin" aria-pressed="false">Chagrin</button>
+        <button class="chip dark" data-river="grand" aria-pressed="false">Grand</button>
+      </div>
+      <div class="map">
+        <svg class="vizsvg" viewBox="0 0 520 360" role="img" aria-label="Simple map of the Rocky, Chagrin and Grand rivers flowing north into Lake Erie, with Cleveland between the Rocky and the Chagrin.">
+          <rect x="0" y="0" width="520" height="74" fill="var(--pale)"/>
+          <path d="M0 74 C120 90 260 60 520 40" fill="none" stroke="var(--ink)" stroke-width="1"/>
+          <text x="16" y="34" style="font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;fill:var(--sage)">LAKE ERIE</text>
+          <circle cx="190" cy="104" r="5" fill="var(--ink)"/><text x="200" y="108" style="font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.12em;fill:var(--ink)">CLEVELAND</text>
+          <g class="river on" data-river="rocky"><path class="water" d="M96 82 C86 140 120 190 96 250 S80 320 110 350"/><path class="hit" d="M96 82 C86 140 120 190 96 250 S80 320 110 350"/><text x="20" y="230">ROCKY</text></g>
+          <g class="river" data-river="chagrin"><path class="water" d="M330 64 C350 120 310 170 342 230 S370 310 340 350"/><path class="hit" d="M330 64 C350 120 310 170 342 230 S370 310 340 350"/><text x="356" y="200">CHAGRIN</text></g>
+          <g class="river" data-river="grand"><path class="water" d="M440 48 C460 100 420 150 452 210 S500 280 470 350"/><path class="hit" d="M440 48 C460 100 420 150 452 210 S500 280 470 350"/><text x="462" y="130">GRAND</text></g>
+        </svg>
+        <div class="mapnote" id="mapnote" aria-live="polite"></div>
+      </div>
+      <p class="mono" style="color:var(--sage);margin-top:12px">Sketch map, not to scale</p>
+    </div></div>
+  </div>
+</section>
+
+<style>
+.closing{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:720px;border-top:1px solid var(--hair)}
+.closing .field{background:var(--green);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 40px;position:relative}
+.closing .field .photo{width:min(360px,78%);aspect-ratio:9/11}
+.closing .field .cap{width:min(360px,78%);margin-top:16px}
+.closing .page{position:relative;padding:120px clamp(24px,6.6vw,96px) 80px;display:flex;flex-direction:column;justify-content:center}
+.closing h2{font-size:clamp(52px,5.6vw,84px);line-height:.98;margin:22px 0 40px;position:relative;z-index:3}
+.closing p{font-size:17px;line-height:26px;max-width:40ch;position:relative;z-index:3}
+footer{background:var(--ink);color:var(--cream);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:28px 44px}
+footer a{text-decoration:none}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ink);color:var(--cream);text-decoration:none;padding:12px 14px;min-height:44px;display:flex;align-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.fab.show{opacity:1;pointer-events:auto}
+@media(max-width:820px){.closing{grid-template-columns:minmax(0,1fr)}footer{padding:24px 16px}}
+</style>
+<section class="closing" id="closing">
+  <div class="field">
+    <span class="vline" style="left:64px;background:var(--hairG)"></span>
+    <img class="pic" src="img/closing.jpg" alt="Shelby in a ball cap and sunglasses, kneeling in a clear, shallow river holding a steelhead" style="width:min(360px,78%);aspect-ratio:9/11;object-position:50% 100%">
+    <div class="cap mono">Fig. 04 — See you out there</div>
+  </div>
+  <div class="page">
+    <span class="tag" style="align-self:flex-start;position:relative;z-index:3">The end</span>
+    <h2>See you on <em>the river.</em></h2>
+    <p>You don't need a plane ticket or a lodge. You need a license, a rod, waders that mostly don't leak, and a morning you can sneak away.</p>
+  </div>
+</section>
+<footer class="mono"><span>Steel Season © 2026</span><span>Written in Cleveland</span><span>First version · more photos coming</span><a href="#top">Back to top ↑</a></footer>
+<a class="fab mono" id="fab" href="#contents">Contents</a>
+
+<script>
+{
+  const tips = [
+    {id:"scope", title:"Scope it out <em>early.</em>", plain:"Scope it out early.", desc:"Learn the holes and rocks before it's really \"time.\"",
+     body:[`<span class="shout">I like to go scope out the river and even get in the water before it's really "time."</span> It takes real time to learn where all the holes and rocks are, and it pays off later in the season when the fish are out there and ready.`],
+     viz:{type:"img", src:"img/note5.jpg", alt:"Tall bare trees over the riverbank, with Shelby's blue beanie peeking in at the bottom", cap:"Fig. 02 — Scouting before the season"}},
+    {id:"organized", title:"Get <em>organized.</em>", plain:"Get organized.", desc:"Leaders, tippet, flies. I don't tie my own. Sorry not sorry.",
+     body:[`<span class="shout">Get yourself organized before the season really kicks off.</span> Stop by the fly shops, get your leaders, tippet, flies, etc.`,
+           `I don't tie my own flies. I sit in an office all day. I don't want to spend more time at a desk. Sorry not sorry. Buy your flies from local fly shops. Backpacker's Shop and Chagrin River Outfitters are the ones I go to the most.`],
+     viz:{type:"checklist"}},
+    {id:"levels", title:"Don't check the <em>water levels.</em>", plain:"Don't check the water levels.", desc:"My husband checks them. I just go.", green:true,
+     body:[`Have your fishing friends, or in this case my husband, tell you the water is good.`,
+           `<span class="shout">Hot take: when I want to go in the river, I go in the river.</span> I don't care what the water is like. It's mostly just about getting outside. I don't like the "good" or "bad" water levels to deter me one way or the other.`],
+     viz:{type:"gauge"}},
+    {id:"retired", title:"Let the retired guys have <em>their holes.</em>", plain:"Let the retired guys have their holes.", desc:"I'm not waking up at 4 a.m. I'd rather sleep in until 7.",
+     body:[`I'm not waking up at 4 a.m. to claim a fishing hole. There's plenty of guys that will, and that's great for them. I'd rather sleep in until 7 a.m.`,
+           `If you're nice (or in my case a tall blonde girl), some of these guys will let you scoot into their spots even if they've been there all morning.`],
+     viz:{type:"clock"}},
+    {id:"tacos", title:"Pack snacks. Save room <em>for tacos.</em>", plain:"Pack snacks. Save room for tacos.", desc:"City fishing means tacos and beer after.",
+     body:[`The nice thing about not being out in a wild, backcountry fishing location is that you're really close to all the amenities of the city, like beer and tacos.`,
+           `All the rivers have a great taco place to eat at once you're done fishing. <span class="shout">Make sure you wash your hands first.</span> Here are my favs.`],
+     viz:{type:"tacos"}},
+    {id:"sounds", title:"Enjoy the <em>urban sounds.</em>", plain:"Enjoy the urban sounds.", desc:"Highway hum, a train horn, a wild fish anyway.",
+     body:[`<span class="shout">A wild fish does not need a wild place.</span> These steelhead hatched at Castalia, swam out into Lake Erie, grew fat on shiners and gobies, and came back up the Rocky and the Chagrin on their own. Ohio stocks about 80,000 into each river every year. Every one that returns made a journey I never will.`,
+           `<span class="shout">The city is part of the river.</span> Highway hum, a train horn, a dog walker on the bank asking if I've caught anything. I used to wait for those sounds to stop. Now I count them as the soundtrack.`],
+     viz:{type:"photo", label:"Photo coming · the river under the overpass"}},
+    {id:"cold", title:"Cold is the season, <em>not the obstacle.</em>", plain:"Cold is the season, not the obstacle.", desc:"Learn to love it or don't fish in Cleveland.", green:true,
+     body:[`Steelhead run from fall through spring, which means ice in the guides, numb fingers, and shelf ice on the banks. Anybody can fish in July. Showing up in January is how you earn the chrome.`,
+           `This always surprises folks who haven't fished in Cleveland and are just learning. You gotta be tough. <span class="shout">Learn to love it or don't fish in Cleveland.</span>`],
+     viz:{type:"dress"}},
+    {id:"crowds", title:"Don't be intimidated <em>by the crowds.</em>", plain:"Don't be intimidated by the crowds.", desc:"Give people room. Share the run. Help each other out.",
+     body:[`On a weekend at the popular riffles on the Chagrin and holes on the Rocky, I am never alone.`,
+           `<span class="shout">Give people room, share the run, and help each other out.</span>`],
+     viz:{type:"photo", label:"Photo coming · a busy weekend riffle"}},
+    {id:"hair", title:"Make sure you <em>like your hair.</em>", plain:"Make sure you like your hair.", desc:"Braids, pony or space buns. And bring a friend.",
+     body:[`Deciding how to do your hair for the day is a big decision: braids, a pony, space buns. It really sets the vibe, and it makes it clear you're not one of the guys.`,
+           `Some mornings I'm the only woman on the river, and it's mostly guys out there. <span class="shout">If you can, bring a friend.</span> It's more fun, and you'll have someone to debate hairstyles with.`],
+     viz:{type:"hair"}},
+    {id:"fall", title:"You will <em>fall in.</em>", plain:"You will fall in.", desc:"Flat, slick shale. Good boots. Laugh about it later.",
+     body:[`The riverbeds here are flat, slick shale. I have fallen on it. I will fall on it again.`,
+           `<span class="shout">Wear good boots, move slow, and laugh about it later.</span>`],
+     viz:{type:"fall"}}
+  ];
+
+  const viz = {
+    photo: v => `<div class="photo">${v.label}</div>`,
+    img: v => `<figure style="margin:0"><img class="pic" src="${v.src}" alt="${v.alt}" style="width:100%;aspect-ratio:4/5"><figcaption class="mono" style="margin-top:12px">${v.cap}</figcaption></figure>`,
+    checklist: () => `<div class="widget"><span class="mono">Before opening day</span><h3>What's in <em>your bag?</em></h3><p class="whint mono">Tap what you've got</p>
+      <div class="chips" id="gear">${["Leaders","Tippet","Flies","License","Waders","Snacks"].map(g=>`<button class="chip" aria-pressed="false">${g}</button>`).join("")}</div>
+      <div class="result" id="gearResult"></div>
+      <ul class="rows2"><li><b>Backpacker's Shop</b><span>Where I buy flies</span></li><li><b>Chagrin River Outfitters</b><span>Where I buy flies</span></li></ul></div>`,
+    gauge: () => `<div class="widget"><div style="display:flex;gap:12px;align-items:center"><span class="tag">The river today</span><span class="mono" style="display:flex;gap:6px;align-items:center"><i style="width:6px;height:6px;border-radius:50%;background:var(--orange);display:inline-block"></i>Not checked</span></div>
+      <h3>The only gauge <em>I trust.</em></h3>
+      <div class="readouts"><div><span class="mono lab">Water temp</span><span class="v" id="r1">—</span></div><div><span class="mono lab">Flow · CFS</span><span class="v" id="r2">—</span></div><div><span class="mono lab">Verdict</span><span class="v" id="r3">—</span></div></div>
+      <button class="bigbtn" id="checkWater" style="margin-top:20px">Check the water →</button><div class="result" id="gaugeResult"></div></div>`,
+    clock: () => `<div class="widget"><span class="mono">Alarm time</span><h3>When does <em>the alarm go off?</em></h3>
+      <div class="clock" id="clockTime">4:00 a.m.</div>
+      <input type="range" id="clockRange" min="0" max="6" step="1" value="0" aria-label="Alarm time, from 4 a.m. to 7 a.m.">
+      <div class="result" id="clockResult"></div></div>`,
+    tacos: () => `<div class="widget"><span class="mono">After the river</span><h3>Post-river <em>tacos.</em></h3>
+      <figure class="taco" style="margin:18px 0 22px">
+      <svg class="vizsvg" viewBox="0 0 640 300" role="img" aria-label="Labeled drawing of Shelby's go-to taco: corn tortilla, carne asada, onion and cilantro, green salsa, a lime wedge, a bottle of Coke, and a note that your hands should be washed.">
+        <g font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="1.3" fill="var(--ink)">
+          <path d="M150 200 A130 110 0 0 1 410 200 Z" fill="#E9C98F" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M168 196 A112 92 0 0 1 392 196" fill="none" stroke="#D2AE6E" stroke-width="1.2"/>
+          <g fill="#C9A464"><circle cx="230" cy="140" r="2.5"/><circle cx="300" cy="118" r="2"/><circle cx="345" cy="150" r="2.5"/><circle cx="265" cy="165" r="2"/></g>
+          <path d="M150 200 Q170 178 192 196 Q212 176 234 194 Q256 174 280 194 Q304 174 326 194 Q348 176 370 196 Q390 180 410 200 Z" fill="#8B5A3C"/>
+          <path d="M156 202 Q174 186 196 200 Q214 184 236 199 Q258 184 282 199 Q306 184 328 199 Q350 186 372 200 Q392 188 406 202" fill="none" stroke="#7FA06A" stroke-width="7" stroke-linecap="round"/>
+          <g fill="#F5F5F2" stroke="var(--ink)" stroke-width=".8"><rect x="198" y="182" width="9" height="6" rx="2"/><rect x="262" y="178" width="9" height="6" rx="2"/><rect x="318" y="182" width="9" height="6" rx="2"/><rect x="356" y="186" width="8" height="6" rx="2"/></g>
+          <g fill="#3F6E2E"><circle cx="226" cy="186" r="4.5"/><circle cx="290" cy="184" r="5"/><circle cx="340" cy="190" r="4.5"/><circle cx="252" cy="190" r="3"/><circle cx="312" cy="191" r="3"/></g>
+          <path d="M400 236 A34 34 0 0 1 468 236 Z" fill="#A9C46C" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M406 236 A28 28 0 0 1 462 236" fill="none" stroke="#DCE8B4" stroke-width="2"/>
+          <path d="M434 236 L434 210 M434 236 L414 218 M434 236 L454 218" stroke="#DCE8B4" stroke-width="1.5"/>
+          <g stroke="var(--ink)" stroke-width="1" fill="none">
+            <path d="M190 120 L120 70 L40 70"/><path d="M372 120 L430 70 L520 70"/>
+            <path d="M180 190 L110 150 L40 150"/><path d="M290 180 L290 260 L180 260"/>
+            <path d="M462 226 L500 160 L520 160"/>
+            <path d="M586 150 L586 118"/>
+          </g>
+          <path d="M578 154 L578 170 C564 182 562 196 564 214 L564 280 Q564 290 574 290 L598 290 Q608 290 608 280 L608 214 C610 196 608 182 594 170 L594 154 Z" fill="#3B2622" stroke="var(--ink)" stroke-width="1.5"/>
+          <rect x="576" y="146" width="20" height="9" rx="2" fill="#C9CDD1" stroke="var(--ink)" stroke-width="1"/>
+          <rect x="564" y="228" width="44" height="22" fill="#F5F5F2" opacity=".9"/>
+          <path d="M570 160 L570 168" stroke="#F5F5F2" stroke-width="2" opacity=".5"/>
+          <text x="630" y="98" text-anchor="end">PLUS A COKE</text>
+          <text x="40" y="62">CORN TORTILLA</text><text x="40" y="84" fill="var(--sage)">DOUBLED UP</text>
+          <text x="520" y="62" text-anchor="end">CARNE ASADA</text><text x="520" y="84" text-anchor="end" fill="var(--sage)">ALWAYS</text>
+          <text x="40" y="142">ONION + CILANTRO</text><text x="40" y="164" fill="var(--sage)">NON-NEGOTIABLE</text>
+          <text x="40" y="252">SALSA VERDE</text><text x="40" y="274" fill="var(--sage)">THE GREEN ONE</text>
+          <text x="520" y="152" text-anchor="end">LIME</text><text x="520" y="174" text-anchor="end" fill="var(--sage)">SQUEEZE IT</text>
+          <text x="520" y="268" text-anchor="end" fill="var(--orange)">HANDS: WASHED ✓</text><text x="520" y="290" text-anchor="end" fill="var(--sage)">SEE ABOVE</text>
+        </g>
+      </svg>
+      <figcaption class="mono" style="color:var(--sage)">Fig. 05 — Anatomy of a post-river taco</figcaption>
+      </figure>
+      <ul class="rows2">
+      <li><b><a href="https://plazataqueria.com" style="text-decoration:none">La Plaza Taqueria ↗</a></b><span>Lakewood · Rocky<br>Inside La Plaza Supermarket</span></li>
+      <li><b><a href="https://barrio-tacos.com/locations/willoughby/" style="text-decoration:none">Barrio Willoughby ↗</a></b><span>Willoughby · Chagrin<br>4061 Erie St</span></li>
+      <li><b>La Mexicana</b><span>Painesville · Grand<br>170 E Washington St</span></li></ul>
+      <p class="whint mono" style="margin-top:14px">Shelby's picks, one per river</p></div>`,
+    dress: () => `<div class="widget"><span class="mono">Dress for January</span><h3>Pick <em>your layers.</em></h3>
+      <div style="display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px">
+      <svg class="vizsvg" viewBox="0 0 150 260" aria-hidden="true" id="figure">
+        <circle cx="75" cy="40" r="22" fill="none" stroke="var(--cream)" stroke-width="2"/>
+        <path d="M40 80 Q75 66 110 80 L118 160 L32 160Z" fill="none" stroke="var(--cream)" stroke-width="2"/>
+        <path d="M44 160 L106 160 L104 250 L80 250 L75 190 L70 250 L46 250Z" fill="none" stroke="var(--cream)" stroke-width="2"/>
+        <g data-layer="Leggings" style="display:none"><path d="M46 160 L104 160 L102 248 L81 248 L75 192 L69 248 L48 248Z" fill="#1E2326"/></g>
+        <g data-layer="Wool socks" style="display:none"><rect x="46" y="236" width="24" height="14" fill="var(--orange)"/><rect x="80" y="236" width="24" height="14" fill="var(--orange)"/></g>
+        <g data-layer="Vest" style="display:none"><path d="M44 82 L70 76 L70 160 L36 160Z M106 82 L80 76 L80 160 L114 160Z" fill="#C9CDD1"/></g>
+        <g data-layer="Buff" style="display:none"><rect x="58" y="58" width="34" height="16" rx="4" fill="var(--orange)"/></g>
+        <g data-layer="Hat" style="display:none"><path d="M51 34 Q75 4 99 34Z" fill="var(--orange)"/><circle cx="75" cy="10" r="7" fill="var(--cream)"/></g>
+        <g data-layer="Gloves" style="display:none"><circle cx="34" cy="160" r="9" fill="var(--cream)"/><circle cx="116" cy="160" r="9" fill="var(--cream)"/></g>
+      </svg>
+      <div><div class="chips" id="layers">${["Hat","Buff","Vest","Gloves","Leggings","Wool socks"].map(g=>`<button class="chip" aria-pressed="false">${g}</button>`).join("")}</div>
+      <div class="result" id="dressResult"></div></div></div></div>`,
+    fall: () => `<div class="widget"><span class="mono">Season tally</span><h3>Times I've <em>fallen in.</em></h3>
+      <div class="clock" id="fallCount">0</div>
+      <button class="bigbtn" id="fallBtn">I fell in +1</button>
+      <div class="result" id="fallResult">Clean record. For now.</div></div>`,
+    hair: () => `<div class="widget"><span class="mono">Big decision</span><h3>Today's <em>vibe.</em></h3>
+      <div style="display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:20px;align-items:center;margin-top:12px">
+      <svg class="vizsvg" viewBox="0 0 180 180" aria-hidden="true">
+        <g data-hair="Braids" style="display:none"><path d="M52 86 C44 120 50 150 44 172" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="10 4"/><path d="M128 86 C136 120 130 150 136 172" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" fill="none" stroke-dasharray="10 4"/></g>
+        <g data-hair="Pony" style="display:none"><path d="M124 70 C160 80 158 130 140 164" stroke="var(--ink)" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="126" cy="70" r="7" fill="var(--orange)"/></g>
+        <g data-hair="Space buns" style="display:none"><circle cx="50" cy="38" r="22" fill="var(--ink)"/><circle cx="130" cy="38" r="22" fill="var(--ink)"/></g>
+        <circle cx="90" cy="92" r="46" fill="var(--pale)" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M44 86 Q90 30 136 86 Q90 62 44 86Z" fill="var(--ink)"/>
+        <circle cx="74" cy="98" r="3.5" fill="var(--ink)"/><circle cx="106" cy="98" r="3.5" fill="var(--ink)"/><path d="M76 116 Q90 126 104 116" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div><div class="chips" id="hairs">${["Braids","Pony","Space buns"].map(g=>`<button class="chip" aria-pressed="false">${g}</button>`).join("")}</div>
+      <div class="result" id="hairResult">Pick one. The river is waiting.</div></div></div></div>`
+  };
+
+  const pad = n => String(n).padStart(2,"0");
+  document.getElementById("tips").innerHTML = tips.map((t, i) => `
+    <section class="hs${t.green?' green':''}" id="${t.id}" aria-label="Tip ${i+1}: ${t.plain}">
+      <span class="vline" style="left:64px"></span><span class="vline" style="right:64px"></span>
+      <div class="tip">
+        <div class="tip-head"><div><div class="tipno"><span class="tag">Tip ${pad(i+1)}</span><span class="mono o">${pad(i+1)} / 10</span></div><h2>${t.title}</h2></div><p class="tip-desc">${t.desc}</p></div>
+        <div class="tip-text reveal">${t.body.map(p=>`<p>${p}</p>`).join("")}</div>
+        <div class="tip-viz reveal">${viz[t.viz.type](t.viz)}</div>
+      </div>
+    </section>`).join("");
+
+  document.getElementById("rows").innerHTML = tips.map((t,i)=>`<a class="row" href="#${t.id}"><span class="n">${pad(i+1)}</span><span class="t">${t.plain}</span><span class="d">${t.desc}</span><span class="ar">→</span>${i===2?'<span class="film" aria-hidden="true"><div><span>SS No. OH-03-11</span><img class="pic" src="img/note3.jpg" alt="" style="width:220px;height:160px;border-radius:5px;filter:grayscale(1) contrast(1.2)"></div></span>':''}</a>`).join("");
+
+  // widgets
+  const toggleChips = (wrap, cb, single) => wrap.addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    if (single) wrap.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c===b ? "true" : "false"));
+    else b.setAttribute("aria-pressed", b.getAttribute("aria-pressed")==="true" ? "false" : "true");
+    cb([...wrap.querySelectorAll('.chip[aria-pressed=true]')].map(c=>c.textContent));
+  });
+  const gearNote = n => n===6 ? "6 of 6. <em>You're ready.</em> Go fish." : n===0 ? "0 of 6. Time for a fly shop run." : `${n} of 6. Almost. Swing by the fly shop.`;
+  document.getElementById("gearResult").innerHTML = gearNote(0);
+  toggleChips(document.getElementById("gear"), on => document.getElementById("gearResult").innerHTML = gearNote(on.length));
+  document.getElementById("checkWater").addEventListener("click", () => {
+    document.getElementById("r1").textContent = "Who cares";
+    document.getElementById("r2").textContent = "Eh";
+    document.getElementById("r3").innerHTML = "<em style='color:#FFB08F'>Go.</em>";
+    document.getElementById("gaugeResult").innerHTML = "Result: <em>just go.</em> It's always just go.";
+  });
+  const clockLabels = ["4:00 a.m.","4:30 a.m.","5:00 a.m.","5:30 a.m.","6:00 a.m.","6:30 a.m.","7:00 a.m."];
+  const clockNotes = ["The retired guys are already in their holes.","Still too early. Hit snooze.","Absolutely not.","The coffee isn't even ready.","Getting closer.","Five more minutes.","<em>Perfect.</em> Coffee, then river."];
+  const cr = document.getElementById("clockRange");
+  const setClock = () => { document.getElementById("clockTime").textContent = clockLabels[cr.value]; document.getElementById("clockResult").innerHTML = clockNotes[cr.value]; };
+  cr.addEventListener("input", setClock); setClock();
+  const dressNotes = n => n===0 ? "No layers? You'll last about four minutes." : n<3 ? "Brave. You'll be back in the car by 8." : n<6 ? "Getting there. Your fingers thank you." : "<em>Fully layered.</em> You can stay all morning.";
+  document.getElementById("dressResult").innerHTML = dressNotes(0);
+  toggleChips(document.getElementById("layers"), on => {
+    document.querySelectorAll("#figure [data-layer]").forEach(g => g.style.display = on.includes(g.dataset.layer) ? "" : "none");
+    document.getElementById("dressResult").innerHTML = dressNotes(on.length);
+  });
+  const hairNotes = {"Braids":"Braids: <em>practical and cute.</em> Survives the wind.","Pony":"Pony: <em>classic.</em> Fits under the hat.","Space buns":"Space buns: <em>bold.</em> Everyone will know it's you."};
+  toggleChips(document.getElementById("hairs"), on => {
+    document.querySelectorAll("[data-hair]").forEach(g => g.style.display = on.includes(g.dataset.hair) ? "" : "none");
+    document.getElementById("hairResult").innerHTML = on.length ? hairNotes[on[0]] : "Pick one. The river is waiting.";
+  }, true);
+
+  let falls = 0;
+  const fallNotes = ["Clean record. For now.","Welcome to the club.","Two. The shale always wins.","Three. Maybe check those boots.","You're a regular. The river knows your name."];
+  document.getElementById("fallBtn").addEventListener("click", () => {
+    falls++;
+    document.getElementById("fallCount").textContent = falls;
+    document.getElementById("fallResult").innerHTML = falls >= 4 ? "<em>"+fallNotes[4]+"</em>" : fallNotes[falls];
+  });
+
+  const rivers = {
+    rocky:{name:"Rocky River", note:"West side, through the Metroparks, under the big bridges."},
+    chagrin:{name:"Chagrin River", note:"East side, out toward Willoughby."},
+    grand:{name:"Grand River", note:"Farther east, out toward Painesville."}
+  };
+  const setRiver = k => {
+    document.querySelectorAll(".river").forEach(g => g.classList.toggle("on", g.dataset.river===k));
+    document.querySelectorAll(".maptabs .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.river===k ? "true" : "false"));
+    const note = document.getElementById("mapnote");
+    note.innerHTML = `<h4></h4><p></p><p class="todo mono">Shelby's notes and spots coming soon</p>`;
+    note.querySelector("h4").textContent = rivers[k].name; note.querySelector("p").textContent = rivers[k].note;
+  };
+  document.querySelectorAll(".river").forEach(g => g.addEventListener("click", () => setRiver(g.dataset.river)));
+  document.querySelectorAll(".maptabs .chip").forEach(b => b.addEventListener("click", () => setRiver(b.dataset.river)));
+  setRiver("rocky");
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+  const fab = document.getElementById("fab"), contents = document.getElementById("contents");
+  const onScroll = () => fab.classList.toggle("show", contents.getBoundingClientRect().bottom < 0);
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+}
+</script>
+</body>
+</html>
