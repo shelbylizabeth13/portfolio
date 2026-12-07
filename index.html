@@ -164,6 +164,92 @@ button{font:inherit;color:inherit}
   </div>
 </section>
 
+<!-- ===== v2: scroll swim — the steelhead crosses the torn-paper river, right to left. Self-contained; delete this block to remove it. ===== -->
+<style>
+.swim{position:relative;background:var(--white);border-top:1px solid var(--hair)}
+.swim-pin{position:relative;overflow:hidden}
+.swim-scene{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto}
+.swim-scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.swim-fish{position:absolute;left:0;top:0;display:none;pointer-events:none;will-change:transform;z-index:2}
+.swim-cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:12px 24px 22px;color:var(--sage)}
+.swim-cap b{font-weight:400;color:var(--orange)}
+.swim-cap .hint{transition:opacity .6s ease}
+.swim-cap .hint.gone{opacity:0}
+/* scroll mode: switched on by the script below; without it (no JS, reduced motion) the still print shows */
+.swim.on{height:260vh}
+.swim.on .swim-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center}
+.swim.on .swim-scene{aspect-ratio:auto;width:min(100%,calc((100svh - 60px) * 16 / 9));height:min(calc(100vw * 9 / 16),calc(100svh - 60px))}
+.swim.on .swim-fish{display:block}
+@media(max-width:700px){.swim.on .swim-scene{width:100%;height:62svh}}
+</style>
+<section class="swim" id="swim" aria-label="Gyotaku and torn paper print of a steelhead swimming between river rocks. As you scroll, the steelhead swims across the page from right to left.">
+  <div class="swim-pin">
+    <div class="swim-scene">
+      <img id="swimScene" src="img/swim/still.webp" alt="Black ink gyotaku steelhead swimming between ink-rubbed river rocks, with smaller fish and torn blue, green and orange paper" loading="lazy">
+    </div>
+    <img class="swim-fish" id="swimFish" alt="" aria-hidden="true">
+    <div class="swim-cap mono"><span><b>Plate I</b> — Steelhead among the rocks, gyotaku + torn paper</span><span class="hint" id="swimHint">Keep scrolling</span></div>
+  </div>
+</section>
+<script>
+{
+// Fish geometry inside the 1600×900 print: width and vertical centre of the steelhead.
+const ART_W=1600,ART_H=900,FISH_W=1070,FISH_CY=445;
+const sec=document.getElementById('swim'),scene=document.querySelector('#swim .swim-scene'),
+      sceneImg=document.getElementById('swimScene'),fish=document.getElementById('swimFish'),hint=document.getElementById('swimHint');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let fishR=0,cur=null,raf=0,ready=false;
+
+function load(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
+
+function progress(){
+  const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight;
+  return run>0?Math.min(1,Math.max(0,-r.top/run)):0;
+}
+function target(){
+  const pin=sec.querySelector('.swim-pin').getBoundingClientRect(),s=scene.getBoundingClientRect();
+  const k=Math.max(s.width/ART_W,s.height/ART_H);           // scale of the covered print
+  const w=FISH_W*k,h=w/fishR;
+  const p=progress(),t=Math.min(1,Math.max(0,(p-.04)/.86)); // swim between 4% and 90% of the run
+  const x=pin.width+(-w-pin.width)*t;                       // fully off the right edge → fully off the left
+  const cy=(s.top-pin.top)+s.height/2+(FISH_CY-ART_H/2)*k;
+  return {x,y:cy-h/2+Math.sin(t*Math.PI*3)*h*.06,rot:Math.sin(t*Math.PI*5)*1.2,w,p};
+}
+function draw(){
+  raf=0;const tg=target();
+  if(!cur)cur={...tg};
+  for(const key of ['x','y','rot'])cur[key]+=(tg[key]-cur[key])*.18;
+  fish.style.width=tg.w+'px';
+  fish.style.transform=`translate3d(${cur.x}px,${cur.y}px,0) rotate(${cur.rot}deg)`;
+  hint.classList.toggle('gone',tg.p>.5);
+  if(Math.abs(tg.x-cur.x)>.5||Math.abs(tg.y-cur.y)>.5)raf=requestAnimationFrame(draw);
+}
+function tick(){if(ready&&!raf)raf=requestAnimationFrame(draw);}
+
+function enable(){
+  if(reduce.matches||ready)return;
+  Promise.all([load('img/swim/scene.webp'),load('img/swim/fish.webp')]).then(([bg,f])=>{
+    if(reduce.matches)return;
+    fishR=f.naturalWidth/f.naturalHeight;
+    sceneImg.src=bg.src;fish.src=f.src;
+    const above=sec.getBoundingClientRect().bottom<=0,h0=sec.offsetHeight;
+    sec.classList.add('on');
+    if(above)scrollBy(0,sec.offsetHeight-h0);              // reader is already past it: keep their place
+    ready=true;cur=null;tick();
+  }).catch(()=>{});
+}
+function disable(){
+  ready=false;cur=null;sec.classList.remove('on');sceneImg.src='img/swim/still.webp';
+}
+addEventListener('scroll',tick,{passive:true});
+addEventListener('resize',()=>{cur=null;tick();});
+reduce.addEventListener('change',()=>reduce.matches?disable():enable());
+// start loading the layers once the section is close
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();enable();}},{rootMargin:'100% 0px'}).observe(sec);
+}
+</script>
+<!-- ===== end scroll swim ===== -->
+
 <style>
 .contents{position:relative;padding:0 64px 120px}
 .contents-inner{position:relative;z-index:3}
