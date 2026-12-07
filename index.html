@@ -250,6 +250,102 @@ new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect(
 </script>
 <!-- ===== end scroll swim ===== -->
 
+<!-- ===== v2: into the pipe — scroll pushes into the outfall pipe until the screen is black, then "The End" fades in. Self-contained; delete this block to remove it. ===== -->
+<style>
+.pipe{position:relative;background:#000;color:var(--cream)}
+.pipe-pin{position:relative;overflow:hidden}
+.pipe-art{display:block;width:100%;height:auto;background:#F3EEE3}
+.pipe-black{display:none}
+.pipe-end{display:flex;align-items:center;justify-content:center;min-height:50vh;margin:0;font:italic 400 clamp(56px,9vw,140px)/1 var(--serif);letter-spacing:-.02em;color:var(--cream)}
+.pipe-cap{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:12px 24px 22px;color:var(--ink);transition:opacity .4s ease}
+.pipe-cap b{font-weight:400;color:var(--orange)}
+.pipe-cap.gone{opacity:0}
+/* scroll mode: switched on by the script below; without it (no JS, reduced motion) the drawing shows with "The End" under it */
+.pipe.on{height:420vh}
+.pipe.on .pipe-pin{position:sticky;top:0;height:100svh;background:#F3EEE3}
+.pipe.on .pipe-art{position:absolute;left:0;top:0;width:auto;height:auto;max-width:none;transform-origin:0 0;will-change:transform}
+.pipe.on .pipe-black{display:block;position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.pipe.on .pipe-end{position:absolute;inset:0;min-height:0;opacity:0;transition:opacity 2.8s ease}
+.pipe.on .pipe-end.in{opacity:1}
+@media(prefers-reduced-motion:reduce){.pipe.on .pipe-end{transition:none}}
+</style>
+<section class="pipe" id="pipe" aria-label="Ink and torn paper drawing of a storm pipe pouring into the river. As you scroll, you move into the dark pipe until the screen is black and the words The End appear.">
+  <div class="pipe-pin">
+    <img class="pipe-art" id="pipeArt" src="img/pipe/pipe-1600.webp" width="1600" height="900" alt="Ink and torn paper drawing of a big round outfall pipe in a rocky bank, water pouring from it into a blue pool" loading="lazy">
+    <div class="pipe-black" id="pipeBlack"></div>
+    <div class="pipe-cap mono" id="pipeCap"><span><b>Plate II</b> — The pipe, ink + torn paper</span><span>Keep scrolling</span></div>
+    <p class="pipe-end" id="pipeEnd">The End</p>
+  </div>
+</section>
+<script>
+{
+// The pipe's dark opening inside the 1600×900 drawing: centre and radius.
+const ART_W=1600,ART_H=900,CORE_X=784,CORE_Y=184,CORE_R=80;
+const sec=document.getElementById('pipe'),pin=sec.querySelector('.pipe-pin'),art=document.getElementById('pipeArt'),
+      black=document.getElementById('pipeBlack'),end=document.getElementById('pipeEnd'),cap=document.getElementById('pipeCap');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let cur=null,raf=0,ready=false,geo=null;
+
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const smooth=t=>t*t*(3-2*t);
+function load(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src;});}
+
+function measure(){
+  const W=pin.clientWidth,H=pin.clientHeight,k=Math.max(W/ART_W,H/ART_H);
+  const left=(W-ART_W*k)/2,top=(H-ART_H*k)/2;
+  // zoom until the dark opening covers the whole screen, with room to spare
+  const sMax=Math.hypot(W,H)/2*1.25/(CORE_R*k);
+  geo={W,H,k,left,top,cx:left+CORE_X*k,cy:top+CORE_Y*k,sMax};
+  art.style.width=ART_W*k+'px';art.style.height=ART_H*k+'px';
+}
+function progress(){
+  const r=sec.getBoundingClientRect(),run=sec.offsetHeight-innerHeight;
+  return run>0?clamp(-r.top/run):0;
+}
+function target(){
+  const p=progress(),z=smooth(clamp((p-.03)/.57));   // push in between 3% and 60% of the run
+  return {p,z};
+}
+function draw(){
+  raf=0;const tg=target();
+  if(!cur)cur={...tg};
+  cur.z+=(tg.z-cur.z)*.16;
+  const {W,H,cx,cy,left,top,sMax}=geo,z=cur.z;
+  const s=Math.pow(sMax,Math.pow(z,1.6));            // slow start, then rush in
+  const dx=(W/2-cx)*smooth(clamp(z*1.4)),dy=(H/2-cy)*smooth(clamp(z*1.4));
+  // scale about the opening, then slide it to the middle of the screen
+  const ox=cx+dx,oy=cy+dy;
+  art.style.transform=`translate(${ox-(cx-left)*s}px,${oy-(cy-top)*s}px) scale(${s})`;
+  black.style.opacity=clamp((z-.82)/.16);
+  cap.classList.toggle('gone',tg.p>.04);
+  end.classList.toggle('in',tg.p>.66);
+  if(Math.abs(tg.z-cur.z)>.0005)raf=requestAnimationFrame(draw);
+}
+function tick(){if(ready&&!raf)raf=requestAnimationFrame(draw);}
+
+function enable(){
+  if(reduce.matches||ready)return;
+  load('img/pipe/pipe.webp').then(img=>{
+    if(reduce.matches)return;
+    art.src=img.src;
+    const above=sec.getBoundingClientRect().bottom<=0,h0=sec.offsetHeight;
+    sec.classList.add('on');
+    if(above)scrollBy(0,sec.offsetHeight-h0);              // reader is already past it: keep their place
+    measure();ready=true;cur=null;tick();
+  }).catch(()=>{});
+}
+function disable(){
+  ready=false;cur=null;sec.classList.remove('on');
+  art.removeAttribute('style');black.removeAttribute('style');end.classList.remove('in');cap.classList.remove('gone');
+}
+addEventListener('scroll',tick,{passive:true});
+addEventListener('resize',()=>{if(ready){measure();cur=null;tick();}});
+reduce.addEventListener('change',()=>reduce.matches?disable():enable());
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();enable();}},{rootMargin:'100% 0px'}).observe(sec);
+}
+</script>
+<!-- ===== end into the pipe ===== -->
+
 <style>
 .contents{position:relative;padding:0 64px 120px}
 .contents-inner{position:relative;z-index:3}
